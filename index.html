@@ -1,10 +1,28 @@
-!DOCTYPE html>
-<html>
+ <!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>موقعي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
-<h1>الموقع شغال</h1>
+<h1>Global</h1>
+<p>Site is working</p>
+<button id="adBtn">Show Ad</button>
+<p id="status"></p>
+<script>
+Pi.init({ version: "2.0" });
+document.getElementById("adBtn").onclick = async function () {
+  const status = document.getElementById("status");
+  try {
+    status.textContent = "Loading ad...";
+    const result = await Pi.Ads.showAd("interstitial");
+    status.textContent = result.result;
+  } catch (e) {
+    status.textContent = "Ad not available";
+  }
+};
+</script>
 </body>
 </html>
