@@ -1,28 +1,24 @@
- <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Global</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global.pi</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{font-family:sans-serif;background:#111827;color:#fff;margin:0;padding:20px;text-align:center}
+h1{color:#f5c542;font-size:40px;margin:10px}
+p{color:#d1d5db;line-height:1.8}
+button{background:#f5c542;border:0;border-radius:14px;padding:14px 22px;font-size:18px;font-weight:bold;margin:6px}
+.card{display:block;background:#1f2937;color:#fff;text-decoration:none;border-radius:18px;padding:20px;margin:14px auto;max-width:520px;text-align:right}
+.card b{font-size:22px;color:#f5c542}
+a{color:#93c5fd}
+</style>
 </head>
 <body>
-<h1>Global</h1>
-<p>Site is working</p>
-<button id="adBtn">Show Ad</button>
+<h1>🌍 Global.pi</h1>
+<p>دليلك البسيط لاكتشاف تطبيقات Pi والوصول لتطبيقاتنا من مكان واحد.</p>
+<button id="loginBtn">تسجيل الدخول بـ Pi</button>
+<button id="adBtn">مشاهدة إعلان</button>
 <p id="status"></p>
-<script>
-Pi.init({ version: "2.0" });
-document.getElementById("adBtn").onclick = async function () {
-  const status = document.getElementById("status");
-  try {
-    status.textContent = "Loading ad...";
-    const result = await Pi.Ads.showAd("interstitial");
-    status.textContent = result.result;
-  } catch (e) {
-    status.textContent = "Ad not available";
-  }
-};
-</script>
-</body>
-</html>
+<a class
