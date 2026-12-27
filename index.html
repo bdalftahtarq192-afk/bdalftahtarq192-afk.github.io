@@ -1,34 +1,30 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Global.pi</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-body{font-family:sans-serif;background:#111827;color:#fff;margin:0;padding:20px;text-align:center}
-h1{color:#f5c542;font-size:40px}
-p{color:#d1d5db;line-height:1.8}
-button{background:#f5c542;border:0;border-radius:14px;padding:14px 22px;font-size:18px;font-weight:bold;margin:6px}
-.card{display:block;background:#1f2937;color:#fff;text-decoration:none;border-radius:18px;padding:20px;margin:14px auto;max-width:520px;text-align:right}
-.card b{font-size:22px;color:#f5c542}
-a{color:#93c5fd}
+body{font-family:sans-serif;background:#000;color:#fff;text-align:center;padding:20px}
+.card{display:block;background:#111;color:#fff;text-decoration:none;border:1px solid #333;border-radius:16px;padding:20px;margin:16px auto;max-width:500px;font-size:20px;line-height:1.8}
+button{background:#6a1b9a;color:#fff;border:0;border-radius:12px;padding:14px 24px;margin:8px;font-size:18px}
+a{color:#fff}
 </style>
 </head>
 <body>
 <h1>🌍 Global.pi</h1>
-<p>دليلك البسيط لاكتشاف تطبيقات Pi والوصول لتطبيقاتنا من مكان واحد.</p>
+<p id="status">مرحباً بك في Global.pi</p>
 <button id="loginBtn">تسجيل الدخول بـ Pi</button>
 <button id="adBtn">مشاهدة إعلان</button>
-<p id="status"></p>
 <a class="card" href="https://moviepi3878.pinet.com"><b>🎬 Movie.pi</b><br>اكتشف قصص الأفلام وتفاصيلها.</a>
 <a class="card" href="https://bnb-nubian-guesthouses.vercel.app"><b>🏠 BNB.pi</b><br>بيوت ضيافة نوبية، فطور وسرير.</a>
-<a class="card" href="https://apppidoctorpi3372.pinet.com"><b>🤖 اسأل المساعد</b><br>اسأل مساعد Global.pi عن Pi.</a>
+<a class="card" href="https://globalpi8711.pinet.com"><b>🤖 اسأل المساعد</b><br>اسأل مساعد Global.pi عن Pi.</a>
 <p><a href="privacy.html">الخصوصية</a> | <a href="terms.html">الشروط</a></p>
 <script>
 Pi.init({version:"2.0"});
 const s=document.getElementById("status");
-loginBtn.onclick=async()=>{try{s.textContent="جاري تسجيل الدخول...";const a=await Pi.authenticate(["username"],()=>{});s.textContent="أهلًا "+a.user.username;}catch(e){s.textContent="تسجيل الدخول لم يكتمل";}};
+loginBtn.onclick=async()=>{try{s.textContent="جاري تسجيل الدخول...";const a=await Pi.authenticate(["username"],()=>{});s.textContent="أهلاً "+a.user.username;}catch(e){s.textContent="تسجيل الدخول لم يكتمل";}};
 adBtn.onclick=async()=>{try{s.textContent="جاري تحميل الإعلان...";const r=await Pi.Ads.showAd("interstitial");s.textContent=r.result;}catch(e){s.textContent="الإعلان غير متاح الآن";}};
 </script>
 </body>
